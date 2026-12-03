@@ -59,8 +59,11 @@ export function usePushNotifications(userId: string | undefined) {
   const language = lang();
   useEffect(() => {
     if (!userId) return;
+    // the permission prompt waits until the first screen after sign-in has settled; shown during that
+    // transition, it overlapped the moment App Review's iPad (iPadOS 27.2) stopped responding to taps
     // no push on simulators without a device token, or Android builds without Firebase; the app works the same without it
-    register().catch((e) => console.warn("Push notifications unavailable:", e?.message ?? e));
+    const timer = setTimeout(() => register().catch((e) => console.warn("Push notifications unavailable:", e?.message ?? e)), 2000);
+    return () => clearTimeout(timer);
   }, [userId, language]);
 
   useEffect(() => {

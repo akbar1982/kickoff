@@ -34,7 +34,8 @@ function Gate() {
     else if (session && inAuth) router.replace("/(tabs)");
   }, [session, loading, segments]);
 
-  usePushNotifications(session?.user.id);
+  // only once the sign-in screens have been replaced by the app
+  usePushNotifications(segments[0] === "(auth)" ? undefined : session?.user.id);
 
   if (loading) {
     return (
