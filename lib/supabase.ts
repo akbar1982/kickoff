@@ -1,4 +1,5 @@
 import "react-native-url-polyfill/auto";
+import { AppState } from "react-native";
 import * as SecureStore from "expo-secure-store";
 import { createClient } from "@supabase/supabase-js";
 
@@ -14,6 +15,14 @@ export const supabase = createClient(
   process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY ?? "",
   { auth: { storage, autoRefreshToken: true, persistSession: true, detectSessionInUrl: false } },
 );
+
+// The sign-in token lasts an hour and its refresh timer doesn't run while the app is in the background.
+// Restarting it on return renews an expired token before screens load; without it they loaded signed
+// out and showed none of the user's groups or games until they signed in again.
+AppState.addEventListener("change", (state) => {
+  if (state === "active") supabase.auth.startAutoRefresh();
+  else supabase.auth.stopAutoRefresh();
+});
 
 let channelSeq = 0;
 /**

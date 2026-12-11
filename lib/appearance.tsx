@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Appearance, useColorScheme, View } from "react-native";
+import { Appearance, AppState, useColorScheme, View } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { applyTheme, colors, type Scheme } from "./theme";
 
@@ -18,11 +18,27 @@ export async function setAppearance(s: Scheme | null) {
   changeListener?.(s);
 }
 
+/**
+ * The phone's light/dark setting, read only while the app is on screen. In the background iOS flips it
+ * to take app-switcher snapshots in both; following those flips rebuilt every screen and reloaded its
+ * data while the user was away.
+ */
+function useForegroundScheme() {
+  const live = useColorScheme();   // updates when the phone switches, e.g. at sunset
+  const [scheme, setScheme] = useState(live);
+  useEffect(() => { if (AppState.currentState === "active") setScheme(live); }, [live]);
+  useEffect(() => {
+    const sub = AppState.addEventListener("change", (s) => { if (s === "active") setScheme(Appearance.getColorScheme()); });
+    return () => sub.remove();
+  }, []);
+  return scheme;
+}
+
 /** Loads the saved choice, then re-renders the whole app whenever the theme changes. */
 export function AppearanceProvider({ children }: { children: React.ReactNode }) {
   const [ready, setReady] = useState(false);
   const [picked, setPicked] = useState<Scheme | null>(null);
-  const phone = useColorScheme();   // updates when the phone switches, e.g. at sunset
+  const phone = useForegroundScheme();
 
   useEffect(() => {
     AsyncStorage.getItem(STORAGE_KEY)
