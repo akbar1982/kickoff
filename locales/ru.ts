@@ -235,7 +235,7 @@ const ru: Record<Key, Entry> = {
   "create.inAppHint": "Карта, Apple Pay, Google Pay",
   "create.direct": "Напрямую мне",
   "create.directHint": "Venmo, Zelle, наличные",
-  "create.takeHome": "Вы получите около {amount} за игрока после комиссии Stripe (2,9% + 30¢) и комиссии Kickoff (5%, мин. 50¢).",
+  "create.takeHome": "Вы получите около {amount} за игрока после комиссии Stripe (2,9% + 30¢) и комиссии Kickoff (2%, мин. 50¢).",
   "create.stripeChecking": "Stripe ещё проверяет ваши данные для выплат. Завершите настройку, чтобы принимать оплату в приложении.",
   "create.connectStripe": "Чтобы принимать оплату в приложении, подключите банковский счёт или дебетовую карту через Stripe. Это займёт около 5 минут.",
   "create.finishPayouts": "Завершить настройку выплат",

@@ -231,7 +231,7 @@ const uz: Record<Key, Entry> = {
   "create.inAppHint": "Karta, Apple Pay, Google Pay",
   "create.direct": "Toʻgʻridan-toʻgʻri menga",
   "create.directHint": "Venmo, Zelle, naqd pul",
-  "create.takeHome": "Stripe karta komissiyasi (2.9% + 30¢) va Kickoff komissiyasidan (5%, kamida 50¢) keyin har bir oʻyinchidan taxminan {amount} olasiz.",
+  "create.takeHome": "Stripe karta komissiyasi (2.9% + 30¢) va Kickoff komissiyasidan (2%, kamida 50¢) keyin har bir oʻyinchidan taxminan {amount} olasiz.",
   "create.stripeChecking": "Stripe hali toʻlov maʼlumotlaringizni tekshirmoqda. Ilovada toʻlov qabul qilish uchun sozlashni yakunlang.",
   "create.connectStripe": "Ilovada toʻlov qabul qilish uchun Stripe orqali bank hisobi yoki debet kartani ulang. Bu taxminan 5 daqiqa vaqt oladi.",
   "create.finishPayouts": "Toʻlov sozlamasini yakunlash",

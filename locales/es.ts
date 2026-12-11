@@ -230,7 +230,7 @@ const es: Record<Key, Entry> = {
   "create.inAppHint": "Tarjeta, Apple Pay, Google Pay",
   "create.direct": "Pagarme directamente",
   "create.directHint": "Venmo, Zelle, efectivo",
-  "create.takeHome": "Recibes unos {amount} por jugador, después de la comisión de tarjeta de Stripe (2.9% + 30¢) y la de Kickoff (5%, mín. 50¢).",
+  "create.takeHome": "Recibes unos {amount} por jugador, después de la comisión de tarjeta de Stripe (2.9% + 30¢) y la de Kickoff (2%, mín. 50¢).",
   "create.stripeChecking": "Stripe aún está revisando tus datos de pago. Termina la configuración para cobrar en la app.",
   "create.connectStripe": "Para cobrar en la app, conecta una cuenta bancaria o tarjeta de débito con Stripe. Toma unos 5 minutos.",
   "create.finishPayouts": "Terminar configuración de pagos",

@@ -230,7 +230,7 @@ const ko: Record<Key, Entry> = {
   "create.inAppHint": "카드, Apple Pay, Google Pay",
   "create.direct": "직접 받기",
   "create.directHint": "Venmo, Zelle, 현금",
-  "create.takeHome": "Stripe 카드 수수료(2.9% + 30¢)와 Kickoff 수수료(5%, 최소 50¢)를 제외하고 1인당 약 {amount}을(를) 받아요.",
+  "create.takeHome": "Stripe 카드 수수료(2.9% + 30¢)와 Kickoff 수수료(2%, 최소 50¢)를 제외하고 1인당 약 {amount}을(를) 받아요.",
   "create.stripeChecking": "Stripe에서 정산 정보를 확인 중이에요. 앱에서 결제를 받으려면 설정을 완료하세요.",
   "create.connectStripe": "앱에서 결제를 받으려면 Stripe로 은행 계좌나 직불카드를 연결하세요. 약 5분 걸려요.",
   "create.finishPayouts": "정산 설정 완료하기",

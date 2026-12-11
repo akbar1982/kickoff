@@ -231,7 +231,7 @@ const zh: Record<Key, Entry> = {
   "create.inAppHint": "银行卡、Apple Pay、Google Pay",
   "create.direct": "直接付给我",
   "create.directHint": "Venmo、Zelle、现金",
-  "create.takeHome": "扣除 Stripe 刷卡费（2.9% + 30¢）和 Kickoff 服务费（5%，最低 50¢）后，你每位球员约收到 {amount}。",
+  "create.takeHome": "扣除 Stripe 刷卡费（2.9% + 30¢）和 Kickoff 服务费（2%，最低 50¢）后，你每位球员约收到 {amount}。",
   "create.stripeChecking": "Stripe 仍在审核你的收款信息。完成设置后即可在应用内收款。",
   "create.connectStripe": "要在应用内收款，请通过 Stripe 绑定银行账户或借记卡，大约需要 5 分钟。",
   "create.finishPayouts": "完成收款设置",

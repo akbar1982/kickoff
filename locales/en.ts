@@ -242,7 +242,7 @@ const en = {
   "create.inAppHint": "Card, Apple Pay, Google Pay",
   "create.direct": "Pay me directly",
   "create.directHint": "Venmo, Zelle, cash",
-  "create.takeHome": "You receive about {amount} per player, after Stripe's card fee (2.9% + 30¢) and Kickoff's fee (5%, min 50¢).",
+  "create.takeHome": "You receive about {amount} per player, after Stripe's card fee (2.9% + 30¢) and Kickoff's fee (2%, min 50¢).",
   "create.stripeChecking": "Stripe is still checking your payout details. Finish setup to take payments in the app.",
   "create.connectStripe": "To take payments in the app, connect a bank account or debit card through Stripe. It takes about 5 minutes.",
   "create.finishPayouts": "Finish payout setup",
