@@ -60,6 +60,7 @@ const zh: Record<Key, Entry> = {
 
   "welcome.tagline": "找到附近的野球局。定好时间，凑齐人马，开踢。",
   "welcome.google": "使用 Google 继续",
+  "welcome.facebook": "使用 Facebook 继续",
   "welcome.or": "或",
   "welcome.createEmail": "用邮箱注册",
   "welcome.haveAccount": "我已有账号",
@@ -134,7 +135,7 @@ const zh: Record<Key, Entry> = {
   "game.removeStripe": "其名额将让给候补名单。请在 Stripe 控制台中退款。",
   "game.removeFree": "其名额将让给候补名单中的下一位。",
   "game.cancelTitle": "取消这场比赛？",
-  "game.cancelBody": "所有报名的人都会看到比赛已取消。",
+  "game.cancelBody": "所有报名的人都会看到比赛已取消，比赛聊天也会被删除。",
   "game.cancelGame": "取消比赛",
   "game.couldntCancel": "无法取消",
   "game.joinFirst": "请先报名",
@@ -412,6 +413,34 @@ const zh: Record<Key, Entry> = {
   "blocked.unblockFailed": "无法取消屏蔽",
   "blocked.empty": "你还没有屏蔽任何人。要屏蔽某人，请在聊天中长按对方的消息。",
   "blocked.unblock": "取消屏蔽",
+
+  // update prompt
+  "update.title": "有可用更新",
+  "update.body": "Kickoff {version} 已发布。更新即可获得最新功能和修复。",
+  "update.required": "需要更新到新版本才能继续使用 Kickoff。",
+  "update.now": "立即更新",
+  "update.later": "以后再说",
+  "update.whatsNew": "新功能",
+
+  // activities
+  "activity.all": "全部",
+  "activity.soccer": "足球",
+  "activity.basketball": "篮球",
+  "activity.volleyball": "排球",
+  "activity.tennis": "网球",
+  "activity.pickleball": "匹克球",
+  "activity.padel": "板式网球",
+  "activity.badminton": "羽毛球",
+  "activity.cricket": "板球",
+  "activity.running": "跑步",
+  "activity.cycling": "骑行",
+  "activity.racing": "赛车",
+  "activity.hiking": "徒步",
+  "activity.fitness": "健身",
+  "activity.party": "派对",
+  "activity.picnic": "野餐",
+  "activity.other": "其他",
+  "create.activity": "活动",
 };
 
 export default zh;

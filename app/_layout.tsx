@@ -9,6 +9,7 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import { ActionSheetHost } from "../components/ActionSheet";
 import { AuthProvider, useAuth } from "../lib/auth";
 import { usePushNotifications } from "../lib/notifications";
+import { UpdatePrompt } from "../lib/updates";
 import { colors, scheme } from "../lib/theme";
 import { AppearanceProvider } from "../lib/appearance";
 import { LanguageProvider, t } from "../lib/i18n";
@@ -84,6 +85,7 @@ function Themed() {
       <StatusBar style={scheme() === "light" ? "dark" : "light"} />
       <Gate />
       <ActionSheetHost />
+      <UpdatePrompt />
     </ThemeProvider>
   );
 }

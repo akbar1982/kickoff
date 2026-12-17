@@ -1,8 +1,11 @@
-import React from "react";
+import React, { useMemo } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import MapView, { Callout, Marker } from "react-native-maps";
 import { useRouter } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
+import { MaterialCommunityIcons } from "@expo/vector-icons";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { ActivityChips } from "../../components/ActivityFilter";
+import { activityIcon, activityOf, useActivityFilter, type Activity } from "../../lib/activities";
 import { Screen } from "../../components/ui";
 import { formatPrice, formatWhen, headcountLabel, isPast, useMatches, useUserLocation } from "../../lib/hooks";
 import { colors, scheme, space, themed, type } from "../../lib/theme";
@@ -12,6 +15,10 @@ export default function MapTab() {
   const { matches } = useMatches();
   const { coords } = useUserLocation();
   const router = useRouter();
+  const insets = useSafeAreaInsets();
+  const [activity, setActivity] = useActivityFilter();
+  const present = useMemo(() => new Set<Activity>(matches.map(activityOf)), [matches]);
+  const shown = activity ? matches.filter((m) => activityOf(m) === activity) : matches;
 
   return (
     <Screen>
@@ -21,11 +28,11 @@ export default function MapTab() {
         showsUserLocation
         userInterfaceStyle={scheme()}
       >
-        {matches.map((m) => (
+        {shown.map((m) => (
           <Marker key={m.id} coordinate={{ latitude: m.lat, longitude: m.lng }}
             onCalloutPress={() => router.push({ pathname: "/match/[id]", params: { id: m.id } })}>
             <View style={[styles().pin, { backgroundColor: isPast(m) ? colors.muted : m.is_confirmed ? colors.accent : colors.warning, opacity: isPast(m) ? 0.6 : 1 }]}>
-              <Ionicons name="football" size={16} color={colors.accentInk} />
+              <MaterialCommunityIcons name={activityIcon(activityOf(m))} size={18} color={colors.accentInk} />
             </View>
             <Callout tooltip>
               <View style={styles().callout}>
@@ -38,6 +45,11 @@ export default function MapTab() {
           </Marker>
         ))}
       </MapView>
+      {(present.size > 1 || activity) && (
+        <View style={{ position: "absolute", top: insets.top + space.sm, left: 0, right: 0, paddingHorizontal: space.md }}>
+          <ActivityChips value={activity} onChange={setActivity} only={present} floating />
+        </View>
+      )}
     </Screen>
   );
 }

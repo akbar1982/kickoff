@@ -59,6 +59,7 @@ const ko: Record<Key, Entry> = {
 
   "welcome.tagline": "근처 축구 경기를 찾아보세요. 시간을 정하고, 멤버를 모으고, 뛰세요.",
   "welcome.google": "Google로 계속하기",
+  "welcome.facebook": "Facebook으로 계속하기",
   "welcome.or": "또는",
   "welcome.createEmail": "이메일로 가입하기",
   "welcome.haveAccount": "이미 계정이 있어요",
@@ -133,7 +134,7 @@ const ko: Record<Key, Entry> = {
   "game.removeStripe": "자리는 대기자에게 넘어가요. Stripe 대시보드에서 환불하세요.",
   "game.removeFree": "자리는 대기자 명단의 다음 사람에게 넘어가요.",
   "game.cancelTitle": "이 경기를 취소할까요?",
-  "game.cancelBody": "참여한 모든 사람에게 취소된 경기로 표시돼요.",
+  "game.cancelBody": "참여한 모든 사람에게 취소된 경기로 표시되고, 경기 채팅은 삭제돼요.",
   "game.cancelGame": "경기 취소",
   "game.couldntCancel": "취소할 수 없어요",
   "game.joinFirst": "먼저 참여하세요",
@@ -411,6 +412,34 @@ const ko: Record<Key, Entry> = {
   "blocked.unblockFailed": "차단을 해제할 수 없어요",
   "blocked.empty": "차단한 사람이 없어요. 차단하려면 채팅에서 상대의 메시지를 길게 누르세요.",
   "blocked.unblock": "차단 해제",
+
+  // update prompt
+  "update.title": "업데이트 가능",
+  "update.body": "Kickoff {version} 버전이 나왔어요. 업데이트하고 새 기능과 수정 사항을 받아보세요.",
+  "update.required": "Kickoff를 계속 사용하려면 새 버전으로 업데이트해야 해요.",
+  "update.now": "지금 업데이트",
+  "update.later": "나중에",
+  "update.whatsNew": "새로운 기능",
+
+  // activities
+  "activity.all": "전체",
+  "activity.soccer": "축구",
+  "activity.basketball": "농구",
+  "activity.volleyball": "배구",
+  "activity.tennis": "테니스",
+  "activity.pickleball": "피클볼",
+  "activity.padel": "파델",
+  "activity.badminton": "배드민턴",
+  "activity.cricket": "크리켓",
+  "activity.running": "러닝",
+  "activity.cycling": "자전거",
+  "activity.racing": "레이싱",
+  "activity.hiking": "하이킹",
+  "activity.fitness": "피트니스",
+  "activity.party": "파티",
+  "activity.picnic": "피크닉",
+  "activity.other": "기타",
+  "create.activity": "종목",
 };
 
 export default ko;

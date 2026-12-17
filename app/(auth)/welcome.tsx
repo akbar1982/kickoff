@@ -16,7 +16,7 @@ export default function Welcome() {
   const insets = useSafeAreaInsets();
   const { wide, landscape } = useLayout();
   const { signInWithProvider, signInWithApple } = useAuth();
-  const [busy, setBusy] = useState<"apple" | "google" | null>(null);
+  const [busy, setBusy] = useState<"apple" | "google" | "facebook" | null>(null);
   const [appleAvailable, setAppleAvailable] = useState(false);
   const [agreed, setAgreed] = useState(false);   // the Terms must be accepted before any sign-in or sign-up
   useEffect(() => {
@@ -28,7 +28,7 @@ export default function Welcome() {
     return !agreed;
   };
 
-  const social = async (p: "apple" | "google") => {
+  const social = async (p: "apple" | "google" | "facebook") => {
     if (busy || needsAgreement()) return;
     setBusy(p);
     try { await (p === "apple" ? signInWithApple() : signInWithProvider(p)); }
@@ -74,6 +74,8 @@ export default function Welcome() {
       )}
       <Button title={t("welcome.google")} icon="logo-google" variant="secondary"
         loading={busy === "google"} onPress={() => social("google")} />
+      <Button title={t("welcome.facebook")} icon="logo-facebook" variant="secondary"
+        loading={busy === "facebook"} onPress={() => social("facebook")} />
       <View style={{ flexDirection: "row", alignItems: "center", marginVertical: space.sm }}>
         <View style={{ flex: 1, height: 1, backgroundColor: colors.border }} />
         <Text style={[type.small, { marginHorizontal: space.md }]}>{t("welcome.or")}</Text>

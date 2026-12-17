@@ -3,6 +3,8 @@ import { RefreshControl, SectionList, Text, View } from "react-native";
 import { Screen } from "../../components/ui";
 import { MatchCard } from "../../components/MatchCard";
 import { RadiusButton } from "../../components/RadiusButton";
+import { ActivityChips } from "../../components/ActivityFilter";
+import { activityOf, useActivityFilter, type Activity } from "../../lib/activities";
 import { upcomingThenPast, useMatches, useRadius, useUserLocation } from "../../lib/hooks";
 import { useAuth } from "../../lib/auth";
 import { distanceKm } from "../../lib/places";
@@ -17,11 +19,14 @@ export default function Feed() {
   const { session } = useAuth();
   const { columns } = useLayout();
   const [refreshing, setRefreshing] = useState(false);
+  const [activity, setActivity] = useActivityFilter();
+  const present = useMemo(() => new Set<Activity>(matches.map(activityOf)), [matches]);
 
   const sections = useMemo(() => {
     const withDist = (m: (typeof matches)[number]) => ({ m, d: distanceKm(coords, { lat: m.lat, lng: m.lng }) });
     // games within the radius, plus your own wherever they are; no location = no filter
-    const near = !granted || radius === null ? matches : matches.filter((m) =>
+    const shown = activity ? matches.filter((m) => activityOf(m) === activity) : matches;
+    const near = !granted || radius === null ? shown : shown.filter((m) =>
       m.host_id === session?.user.id || distanceKm(coords, { lat: m.lat, lng: m.lng }) <= radius);
     const { upcoming, past } = upcomingThenPast(near);
     // soonest first; distance is shown, and used only as a tiebreaker for same-start games
@@ -32,7 +37,7 @@ export default function Feed() {
       { title: "", data: rows(soon, columns) },
       { title: t("feed.past"), data: rows(past.map(withDist), columns) },
     ].filter((s) => s.data.length);
-  }, [matches, coords, granted, radius, session, columns]);
+  }, [matches, activity, coords, granted, radius, session, columns]);
   const filteredOut = matches.length > 0;   // an empty list with games loaded means the radius hid them all
 
   return (
@@ -47,9 +52,13 @@ export default function Feed() {
             onRefresh={async () => { setRefreshing(true); await reload(); setRefreshing(false); }} />
         }
         ListHeaderComponent={
-          <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: space.sm, marginBottom: space.md }}>
-            <Text style={type.small}>{t(granted ? "feed.near" : "feed.enableLocation")}</Text>
-            {granted && <RadiusButton />}
+          <View style={{ marginBottom: space.md, gap: space.md }}>
+            <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: space.sm }}>
+              <Text style={type.small}>{t(granted ? "feed.near" : "feed.enableLocation")}</Text>
+              {granted && <RadiusButton />}
+            </View>
+            {/* only worth showing once there's more than one kind of game to choose between */}
+            {(present.size > 1 || activity) && <ActivityChips value={activity} onChange={setActivity} only={present} />}
           </View>
         }
         renderSectionHeader={({ section }) => section.title

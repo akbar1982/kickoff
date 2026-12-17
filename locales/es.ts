@@ -59,6 +59,7 @@ const es: Record<Key, Entry> = {
 
   "welcome.tagline": "Encuentra fútbol cerca de ti. Pon la hora, arma el equipo y a jugar.",
   "welcome.google": "Continuar con Google",
+  "welcome.facebook": "Continuar con Facebook",
   "welcome.or": "o",
   "welcome.createEmail": "Crear cuenta con correo",
   "welcome.haveAccount": "Ya tengo una cuenta",
@@ -133,7 +134,7 @@ const es: Record<Key, Entry> = {
   "game.removeStripe": "Su lugar pasa a la lista de espera. Devuélvele el dinero desde tu panel de Stripe.",
   "game.removeFree": "Su lugar pasa a la siguiente persona en la lista de espera.",
   "game.cancelTitle": "¿Cancelar este partido?",
-  "game.cancelBody": "Todos los que se unieron lo verán como cancelado.",
+  "game.cancelBody": "Todos los que se unieron lo verán como cancelado y el chat del partido se eliminará.",
   "game.cancelGame": "Cancelar partido",
   "game.couldntCancel": "No se pudo cancelar",
   "game.joinFirst": "Únete primero",
@@ -411,6 +412,34 @@ const es: Record<Key, Entry> = {
   "blocked.unblockFailed": "No se pudo desbloquear",
   "blocked.empty": "No has bloqueado a nadie. Para bloquear a alguien, mantén presionado uno de sus mensajes en el chat.",
   "blocked.unblock": "Desbloquear",
+
+  // update prompt
+  "update.title": "Actualización disponible",
+  "update.body": "Ya salió Kickoff {version}. Actualiza para tener las últimas novedades y correcciones.",
+  "update.required": "Necesitas una nueva versión de Kickoff para seguir usando la app.",
+  "update.now": "Actualizar",
+  "update.later": "Ahora no",
+  "update.whatsNew": "Novedades",
+
+  // activities
+  "activity.all": "Todo",
+  "activity.soccer": "Fútbol",
+  "activity.basketball": "Baloncesto",
+  "activity.volleyball": "Voleibol",
+  "activity.tennis": "Tenis",
+  "activity.pickleball": "Pickleball",
+  "activity.padel": "Pádel",
+  "activity.badminton": "Bádminton",
+  "activity.cricket": "Críquet",
+  "activity.running": "Correr",
+  "activity.cycling": "Ciclismo",
+  "activity.racing": "Carreras",
+  "activity.hiking": "Senderismo",
+  "activity.fitness": "Fitness",
+  "activity.party": "Fiesta",
+  "activity.picnic": "Pícnic",
+  "activity.other": "Otro",
+  "create.activity": "Actividad",
 };
 
 export default es;

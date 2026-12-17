@@ -65,6 +65,7 @@ const en = {
   // welcome
   "welcome.tagline": "Find pickup soccer nearby. Set the time, lock the squad, play.",
   "welcome.google": "Continue with Google",
+  "welcome.facebook": "Continue with Facebook",
   "welcome.or": "or",
   "welcome.createEmail": "Create account with email",
   "welcome.haveAccount": "I already have an account",
@@ -142,7 +143,7 @@ const en = {
   "game.removeStripe": "Their spot goes to the waitlist. Refund them from your Stripe dashboard.",
   "game.removeFree": "Their spot goes to the next person on the waitlist.",
   "game.cancelTitle": "Cancel this game?",
-  "game.cancelBody": "Everyone who joined will see it as cancelled.",
+  "game.cancelBody": "Everyone who joined will see it as cancelled, and the game chat will be deleted.",
   "game.cancelGame": "Cancel game",
   "game.couldntCancel": "Couldn't cancel",
   "game.joinFirst": "Join first",
@@ -429,6 +430,34 @@ const en = {
   "blocked.unblockFailed": "Couldn't unblock",
   "blocked.empty": "You haven't blocked anyone. To block someone, long-press one of their chat messages.",
   "blocked.unblock": "Unblock",
+
+  // update prompt
+  "update.title": "Update available",
+  "update.body": "Kickoff {version} is out. Update to get the latest features and fixes.",
+  "update.required": "A new version of Kickoff is required to keep using the app.",
+  "update.now": "Update now",
+  "update.later": "Not now",
+  "update.whatsNew": "What's new",
+
+  // activities
+  "activity.all": "All",
+  "activity.soccer": "Soccer",
+  "activity.basketball": "Basketball",
+  "activity.volleyball": "Volleyball",
+  "activity.tennis": "Tennis",
+  "activity.pickleball": "Pickleball",
+  "activity.padel": "Padel",
+  "activity.badminton": "Badminton",
+  "activity.cricket": "Cricket",
+  "activity.running": "Running",
+  "activity.cycling": "Cycling",
+  "activity.racing": "Racing",
+  "activity.hiking": "Hiking",
+  "activity.fitness": "Fitness",
+  "activity.party": "Party",
+  "activity.picnic": "Picnic",
+  "activity.other": "Other",
+  "create.activity": "Activity",
 } satisfies Record<string, Entry>;
 
 export type Key = keyof typeof en;

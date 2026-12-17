@@ -14,7 +14,7 @@ interface AuthState {
   session: Session | null;
   loading: boolean;
   role: Role | null;            // null until the profile has loaded
-  signInWithProvider: (p: "google") => Promise<void>;
+  signInWithProvider: (p: "google" | "facebook") => Promise<void>;
   signInWithApple: () => Promise<void>;
   signInWithEmail: (email: string, password: string) => Promise<void>;
   signUpWithEmail: (name: string, email: string, password: string) => Promise<{ needsConfirmation: boolean }>;
@@ -58,7 +58,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (result.type !== "success") return; // user closed the browser
 
     // Supabase returns tokens in the URL fragment: kickoff://auth-callback#access_token=...
-    const params = new URLSearchParams(result.url.split("#")[1] ?? "");
+    // A failed sign-in comes back as ?error=...&error_description=... (in the query or the fragment).
+    const [beforeHash, fragment = ""] = result.url.split("#");
+    const params = new URLSearchParams(fragment);
+    const query = new URLSearchParams(beforeHash.split("?")[1] ?? "");
+    const failure = params.get("error_description") ?? query.get("error_description") ?? params.get("error") ?? query.get("error");
+    if (failure) throw new Error(failure.replace(/\+/g, " "));
     const access_token = params.get("access_token");
     const refresh_token = params.get("refresh_token");
     if (!access_token || !refresh_token) throw new Error("Sign-in did not return a session");

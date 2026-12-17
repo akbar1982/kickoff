@@ -59,6 +59,7 @@ const ru: Record<Key, Entry> = {
 
   "welcome.tagline": "Находите футбол рядом. Назначьте время, соберите состав — и на поле.",
   "welcome.google": "Продолжить с Google",
+  "welcome.facebook": "Продолжить с Facebook",
   "welcome.or": "или",
   "welcome.createEmail": "Регистрация по эл. почте",
   "welcome.haveAccount": "У меня уже есть аккаунт",
@@ -138,7 +139,7 @@ const ru: Record<Key, Entry> = {
   "game.removeStripe": "Место перейдёт к листу ожидания. Вернуть деньги можно в панели Stripe.",
   "game.removeFree": "Место перейдёт следующему в листе ожидания.",
   "game.cancelTitle": "Отменить игру?",
-  "game.cancelBody": "Все записавшиеся увидят, что игра отменена.",
+  "game.cancelBody": "Все записавшиеся увидят, что игра отменена, а чат игры будет удалён.",
   "game.cancelGame": "Отменить игру",
   "game.couldntCancel": "Не удалось отменить",
   "game.joinFirst": "Сначала запишитесь",
@@ -416,6 +417,34 @@ const ru: Record<Key, Entry> = {
   "blocked.unblockFailed": "Не удалось разблокировать",
   "blocked.empty": "Вы никого не заблокировали. Чтобы заблокировать, нажмите и удерживайте сообщение человека в чате.",
   "blocked.unblock": "Разблокировать",
+
+  // update prompt
+  "update.title": "Доступно обновление",
+  "update.body": "Вышла версия Kickoff {version}. Обновитесь, чтобы получить новые функции и исправления.",
+  "update.required": "Чтобы продолжить пользоваться Kickoff, нужна новая версия.",
+  "update.now": "Обновить",
+  "update.later": "Не сейчас",
+  "update.whatsNew": "Что нового",
+
+  // activities
+  "activity.all": "Все",
+  "activity.soccer": "Футбол",
+  "activity.basketball": "Баскетбол",
+  "activity.volleyball": "Волейбол",
+  "activity.tennis": "Теннис",
+  "activity.pickleball": "Пиклбол",
+  "activity.padel": "Падел",
+  "activity.badminton": "Бадминтон",
+  "activity.cricket": "Крикет",
+  "activity.running": "Бег",
+  "activity.cycling": "Велоспорт",
+  "activity.racing": "Гонки",
+  "activity.hiking": "Походы",
+  "activity.fitness": "Фитнес",
+  "activity.party": "Вечеринка",
+  "activity.picnic": "Пикник",
+  "activity.other": "Другое",
+  "create.activity": "Занятие",
 };
 
 export default ru;

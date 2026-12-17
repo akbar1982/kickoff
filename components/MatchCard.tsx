@@ -1,7 +1,8 @@
 import React from "react";
 import { Pressable, Text, View } from "react-native";
 import { useRouter } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
+import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
+import { activityIcon, activityName, activityOf } from "../lib/activities";
 import { Card, Chip, PlayerMeter } from "./ui";
 import { formatDistance, formatPrice, formatWhen, headcountLabel, isPast } from "../lib/hooks";
 import { colors, space, type } from "../lib/theme";
@@ -19,7 +20,11 @@ export function MatchCard({ match, distanceKm, fill }: { match: Match; distanceK
       <Card style={fill ? { flex: 1 } : undefined}>
         <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start" }}>
           <View style={{ flex: 1, paddingRight: space.sm }}>
-            <Text style={type.small}>{formatWhen(match.starts_at)}</Text>
+            <View style={{ flexDirection: "row", alignItems: "center", gap: 5 }}>
+              <MaterialCommunityIcons name={activityIcon(activityOf(match))} size={15} color={colors.accent}
+                accessibilityLabel={activityName(activityOf(match))} />
+              <Text style={[type.small, { flexShrink: 1 }]} numberOfLines={1}>{formatWhen(match.starts_at)}</Text>
+            </View>
             <Text style={[type.title, { marginTop: 2 }]} numberOfLines={1}>{match.title}</Text>
           </View>
           <Chip label={formatPrice(match.price_cents, match.currency)} tone={match.price_cents > 0 ? "neutral" : "good"} />

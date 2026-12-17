@@ -6,7 +6,7 @@ One React Native (Expo) codebase. Backend on Supabase. Payments through Stripe (
 
 | Feature | Where |
 |---|---|
-| Sign up with Apple, Google, or email + password | `app/(auth)/*`, `lib/auth.tsx` |
+| Sign up with Apple, Google, Facebook, or email + password | `app/(auth)/*`, `lib/auth.tsx` |
 | Games feed (soonest first, distance shown), live spot counts | `app/(tabs)/index.tsx` |
 | Map of nearby games | `app/(tabs)/map.tsx` |
 | Host a game: venue search or drop-a-pin, date/time, **min and max players**, free or paid | `app/(tabs)/create.tsx`, `app/pick-location.tsx` |
@@ -34,7 +34,7 @@ One React Native (Expo) codebase. Backend on Supabase. Payments through Stripe (
    update public.profiles set role = 'admin'
    where id = (select id from auth.users where email = 'you@example.com');
    ```
-   After that, admins manage others from **Me → Manage users**. Group organizers are set inside each group, not here. Under Authentication → Providers enable Google and Apple, and add `kickoff://auth-callback` to the redirect URLs.
+   After that, admins manage others from **Me → Manage users**. Group organizers are set inside each group, not here. Under Authentication → Providers enable Google, Apple and Facebook, and add `kickoff://auth-callback` to the redirect URLs.
 2. **Keys**: copy `.env.example` to `.env` and fill it in. Put Google Maps keys in `app.json` (`ios.config.googleMapsApiKey`, `android.config.googleMaps.apiKey`). Enable "Maps SDK" and "Places API (New)" in Google Cloud.
 3. **Edge functions** (Supabase CLI):
    ```

@@ -28,6 +28,7 @@ export interface Match {
   visibility: "public" | "group";
   payment_method: "stripe" | "direct";
   payment_instructions: string | null;
+  activity?: string;   // see lib/activities.ts; missing until supabase/013_activities.sql has run
 }
 
 export interface Rsvp {

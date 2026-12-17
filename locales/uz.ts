@@ -60,6 +60,7 @@ const uz: Record<Key, Entry> = {
 
   "welcome.tagline": "Yaqin atrofdagi futbol oʻyinlarini toping. Vaqtni belgilang, jamoani yigʻing va oʻynang.",
   "welcome.google": "Google orqali davom etish",
+  "welcome.facebook": "Facebook orqali davom etish",
   "welcome.or": "yoki",
   "welcome.createEmail": "Email orqali roʻyxatdan oʻtish",
   "welcome.haveAccount": "Menda allaqachon hisob bor",
@@ -134,7 +135,7 @@ const uz: Record<Key, Entry> = {
   "game.removeStripe": "Uning joyi navbatdagilarga oʻtadi. Pulni Stripe panelingizdan qaytaring.",
   "game.removeFree": "Uning joyi navbatdagi keyingi kishiga oʻtadi.",
   "game.cancelTitle": "Oʻyin bekor qilinsinmi?",
-  "game.cancelBody": "Qoʻshilganlarning hammasi uni bekor qilingan deb koʻradi.",
+  "game.cancelBody": "Qoʻshilganlarning hammasi uni bekor qilingan deb koʻradi, oʻyin chati esa oʻchiriladi.",
   "game.cancelGame": "Oʻyinni bekor qilish",
   "game.couldntCancel": "Bekor qilib boʻlmadi",
   "game.joinFirst": "Avval qoʻshiling",
@@ -412,6 +413,34 @@ const uz: Record<Key, Entry> = {
   "blocked.unblockFailed": "Blokdan chiqarib boʻlmadi",
   "blocked.empty": "Siz hech kimni bloklamagansiz. Kimnidir bloklash uchun uning chatdagi xabarini bosib turing.",
   "blocked.unblock": "Blokdan chiqarish",
+
+  // update prompt
+  "update.title": "Yangilanish mavjud",
+  "update.body": "Kickoff {version} chiqdi. Yangi imkoniyatlar va tuzatishlar uchun yangilang.",
+  "update.required": "Kickoffʼdan foydalanishni davom ettirish uchun yangi versiya kerak.",
+  "update.now": "Yangilash",
+  "update.later": "Hozir emas",
+  "update.whatsNew": "Yangiliklar",
+
+  // activities
+  "activity.all": "Hammasi",
+  "activity.soccer": "Futbol",
+  "activity.basketball": "Basketbol",
+  "activity.volleyball": "Voleybol",
+  "activity.tennis": "Tennis",
+  "activity.pickleball": "Pikleball",
+  "activity.padel": "Padel",
+  "activity.badminton": "Badminton",
+  "activity.cricket": "Kriket",
+  "activity.running": "Yugurish",
+  "activity.cycling": "Velosport",
+  "activity.racing": "Poyga",
+  "activity.hiking": "Piyoda sayr",
+  "activity.fitness": "Fitnes",
+  "activity.party": "Bazm",
+  "activity.picnic": "Piknik",
+  "activity.other": "Boshqa",
+  "create.activity": "Faoliyat",
 };
 
 export default uz;

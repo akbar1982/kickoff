@@ -1,7 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Alert, Linking, Platform, Pressable, ScrollView, Text, View } from "react-native";
 import { Stack, useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
+import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
+import { activityIcon, activityName, activityOf } from "../../../lib/activities";
 import { Button, Card, Chip, PlayerMeter } from "../../../components/ui";
 import { freshChannel, supabase } from "../../../lib/supabase";
 import { useAuth } from "../../../lib/auth";
@@ -175,7 +176,12 @@ export default function MatchDetail() {
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={[{ padding: space.md, paddingBottom: 140 }, column(widths.page)]}>
         {cancelled && <View style={{ marginBottom: space.md }}><Chip label={t("game.wasCancelled")} tone="warn" icon="close-circle" /></View>}
         {ended && !cancelled && <View style={{ marginBottom: space.md }}><Chip label={t("game.wasPlayed")} icon="time" /></View>}
-        <Text style={type.small}>{formatWhen(match.starts_at)} · {t("common.minutes", { n: match.duration_min })}</Text>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
+          <MaterialCommunityIcons name={activityIcon(activityOf(match))} size={16} color={colors.accent} />
+          <Text style={[type.small, { flexShrink: 1 }]}>
+            {activityName(activityOf(match))} · {formatWhen(match.starts_at)} · {t("common.minutes", { n: match.duration_min })}
+          </Text>
+        </View>
         <Text style={[type.display, { fontSize: 30, marginTop: 4 }]}>{match.title}</Text>
         <Text style={[type.small, { marginTop: 4 }]}>
           {t("game.hostedBy", { name: match.host_name })}

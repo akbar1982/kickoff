@@ -15,6 +15,8 @@ import { column, widths } from "../lib/layout";
 import type { Group, Place } from "../lib/types";
 import { t } from "../lib/i18n";
 import { isObjectionable } from "../lib/moderation";
+import { ActivityChips } from "../components/ActivityFilter";
+import type { Activity } from "../lib/activities";
 
 const MIN_ALLOWED = 2;
 const MAX_ALLOWED = 60;
@@ -40,6 +42,7 @@ export default function CreateMatch() {
   const [groups, setGroups] = useState<Group[] | null>(null);    // groups I can post in
   const [groupId, setGroupId] = useState<string | undefined>(params.groupId);
   const [openToAll, setOpenToAll] = useState(true);
+  const [activity, setActivity] = useState<Activity>("soccer");
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [place, setPlace] = useState<Place | null>(null);
@@ -93,6 +96,7 @@ export default function CreateMatch() {
       host_id: session.user.id,
       group_id: groupId,
       visibility: openToAll ? "public" : "group",
+      activity,
       title: title.trim(),
       description: description.trim() || null,
       venue_name: place.name,
@@ -152,6 +156,11 @@ export default function CreateMatch() {
           <Switch value={openToAll} onValueChange={setOpenToAll}
             trackColor={{ true: colors.accent, false: colors.surfaceHi }} thumbColor="#fff" />
         </Card>
+
+        <Text style={[type.label, { marginBottom: 6 }]}>{t("create.activity")}</Text>
+        <View style={{ marginBottom: space.md }}>
+          <ActivityChips value={activity} onChange={(a) => a && setActivity(a)} allLabel={false} />
+        </View>
 
         <Field label={t("create.name")} value={title} onChangeText={setTitle} error={errors.title}
           placeholder={t("create.namePlaceholder")} maxLength={80} />
